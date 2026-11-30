@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
+  <meta name="description" content="LovelySummer Channel（LSC）的个人摄影作品集：街头、旅行与风光。">
+  <title>LovelySummer Channel — 摄影 · Photography</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="vendor/lenis.css">
+  <link rel="stylesheet" href="css/style.css?v=12010022">
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/Flip.min.js"></script>
+  <script defer src="vendor/SplitText.min.js"></script>
+  <script defer src="vendor/lenis.min.js"></script>
+  <script defer src="data/chapters.js?v=12010022"></script>
+  <script defer src="data/photos.js?v=12010022"></script>
+  <script defer src="js/main.js?v=12010022"></script>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <div class="wipe" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="cursor" aria-hidden="true">
+    <div class="cursor-dot"></div>
+    <div class="cursor-ring"><i></i><span>查看</span></div>
+  </div>
+
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader-frame"></div>
+    <div class="preloader-mark" aria-hidden="true"><span>L</span><span>S</span><span>C</span></div>
+    <div class="preloader-readout"><span id="loader-number">000</span><span id="loader-sub">摄影 · Photography</span></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="回到首页"><span class="brand-mark" aria-hidden="true"></span><span id="brand-name">LSC</span></a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="#selected"><span>01</span> 精选</a>
+      <a href="#series"><span>02</span> 系列</a>
+      <a href="#about"><span>03</span> 关于</a>
+      <a href="#contact"><span>04</span> 联系</a>
+    </nav>
+    <time class="clock" aria-label="本地时间">00:00:00</time>
+  </header>
+
+  <main>
+    <script>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelector('.site-header').inert = true;
+        document.currentScript.parentElement.inert = true;
+        document.documentElement.classList.add('js');
+      }
+    </script>
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="hero-stage">
+        <div class="hero-scenery" aria-hidden="true"><img id="hero-image" alt="" fetchpriority="high" decoding="async"></div>
+        <div class="hero-trail" aria-hidden="true"></div>
+        <div class="viewfinder" aria-hidden="true">
+          <i class="bracket top-left"></i><i class="bracket top-right"></i><i class="bracket bottom-left"></i><i class="bracket bottom-right"></i>
+          <span class="reticle"></span>
+        </div>
+        <div class="hero-meta hero-meta-top">
+          <span class="recording"><i></i> REC · <span data-brand></span>/PORTFOLIO</span>
+          <span id="hero-coords">X 0.500&nbsp; Y 0.500</span>
+        </div>
+        <div class="hero-copy">
+          <h1 id="hero-heading"><span class="hero-line">LSC</span></h1>
+          <p class="hero-role">摄影 / 街头 · 旅行 · 风光</p>
+          <p class="hero-sub" lang="en">Photographer — street, travel &amp; landscape</p>
+          <p class="hero-credo">把路过的光，收进取景框。</p>
+        </div>
+        <div class="hero-meta hero-meta-bottom">
+          <span id="hero-series"></span>
+          <a class="hero-cta" href="#selected" lang="en">Selected Works ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto wrap" aria-label="陈述">
+      <p class="manifesto-text">我拍街头、路上的人，和光落下来的那一刻。比起宏大的风景，我更在意那些一转身就会消失的瞬间——雾散开之前，车门关上之前，人走出画框之前。</p>
+      <p class="manifesto-sign">— LovelySummer Channel</p>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-rail"></div><div class="marquee-rail"></div>
+    </div>
+
+    <section class="selected" id="selected" aria-labelledby="selected-heading">
+      <div class="section-head wrap">
+        <h2 class="section-label" id="selected-heading"><span data-scramble>01 — 精选</span><span class="section-en" lang="en">Selected Works</span></h2>
+      </div>
+      <div class="sel-grid wrap"></div>
+    </section>
+
+    <section class="journeys" id="series" aria-labelledby="series-heading">
+      <div class="journey-tone" aria-hidden="true"></div><div class="journey-tone" aria-hidden="true"></div>
+      <div class="section-head wrap">
+        <h2 class="section-label" id="series-heading"><span data-scramble>02 — 系列</span><span class="section-en" lang="en">Series</span></h2>
+      </div>
+      <div class="journey-viewport"><div class="journey-track"></div></div>
+      <div class="journey-rail wrap" role="group" aria-label="系列">
+        <div class="journey-progress" aria-hidden="true"><i></i></div>
+        <div class="journey-ticks"></div>
+      </div>
+    </section>
+
+    <section class="index-sec wrap is-collapsed" id="index" aria-labelledby="index-heading">
+      <button class="index-toggle" type="button" aria-expanded="false" aria-controls="index-body">
+        <span class="index-toggle-zh" id="index-heading">全部作品</span><span class="index-toggle-en" lang="en">All works</span><i aria-hidden="true">↓</i>
+      </button>
+      <div id="index-body">
+      <div class="filters">
+        <div class="filter-scroll" role="group" aria-label="按系列筛选"><div class="filter-chips"><i class="filter-underline" aria-hidden="true"></i></div></div>
+      </div>
+      <div class="gallery"></div>
+      </div>
+    </section>
+
+    <section class="about wrap" id="about" aria-labelledby="about-heading">
+      <div class="section-head">
+        <h2 class="section-label" id="about-heading"><span data-scramble>03 — 关于</span><span class="section-en" lang="en">About</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-me">
+          <p class="about-hello">你好，我是 LovelySummer Channel。</p>
+          <div class="bio" data-edit="bio">
+            <p>我用相机记录街头、旅途和日常。常用一台 Nikon Z 5，偏爱蓝调时刻、雾天和夜晚。</p>
+          </div>
+          <dl class="facts">
+            <div><dt>器材</dt><dd>Nikon Z 5</dd></div>
+            <div><dt>题材</dt><dd>街头 · 旅行 · 风光</dd></div>
+            <div><dt>联系</dt><dd><a class="fact-email" href="mailto:lovelysummerchannel@outlook.com">lovelysummerchannel@outlook.com</a></dd></div>
+          </dl>
+        </div>
+        <ol class="works-list" aria-label="系列列表"></ol>
+      </div>
+    </section>
+
+    <footer class="contact wrap" id="contact" aria-labelledby="contact-heading">
+      <div class="section-head">
+        <h2 class="section-label" id="contact-heading"><span data-scramble>04 — 联系</span><span class="section-en" lang="en">Contact</span></h2>
+      </div>
+      <div class="contact-body">
+        <a class="contact-title" href="mailto:lovelysummerchannel@outlook.com" lang="en">Say hi.</a>
+        <div class="contact-links">
+          <a class="contact-email" href="mailto:lovelysummerchannel@outlook.com">lovelysummerchannel@outlook.com</a>
+          <button class="copy-email" type="button" aria-label="复制邮箱地址">复制</button>
+          <span class="copy-toast" role="status"></span>
+        </div>
+        <a href="#top" class="back-top"><span aria-hidden="true">↑</span><span>回到顶部</span></a>
+      </div>
+      <div class="colophon"><span>© 2026 LovelySummer Channel</span><time class="clock" aria-label="本地时间">00:00:00</time></div>
+    </footer>
+  </main>
+
+  <div class="series-view" role="dialog" aria-modal="true" aria-label="系列" hidden data-lenis-prevent>
+    <div class="sv-curtain" aria-hidden="true"></div>
+    <button class="sv-close" type="button"><span aria-hidden="true">×</span> 返回</button>
+    <div class="sv-body"></div>
+  </div>
+
+  <dialog class="viewer" role="dialog" aria-label="照片浏览器" data-lenis-prevent>
+    <div class="viewer-shade" aria-hidden="true"></div>
+    <header class="viewer-head viewer-ui">
+      <div class="viewer-meta" aria-live="polite"><span id="viewer-count"></span><span id="viewer-title"></span><span id="viewer-exif"></span></div>
+      <button class="viewer-close" type="button" aria-label="关闭照片">×</button>
+    </header>
+    <div class="viewer-stage">
+      <div class="viewer-media"><img class="viewer-image" alt="" decoding="async"></div>
+    </div>
+    <button class="viewer-prev viewer-ui" type="button" aria-label="上一张照片">←</button>
+    <button class="viewer-next viewer-ui" type="button" aria-label="下一张照片">→</button>
+    <div class="viewer-strip viewer-ui" role="group" aria-label="照片缩略图"></div>
+  </dialog>
+  <noscript><p class="no-script">请启用 JavaScript 以浏览照片和系列。</p></noscript>
+</body>
+</html>
