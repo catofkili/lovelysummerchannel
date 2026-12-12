@@ -28,7 +28,7 @@ python3 tools/build.py && python3 tools/check.py   # 出图 + 检查（数据、
 
 单页，加一个系列浮层路由：
 
-1. **Hero**：名字 `LSC` 是页眉；取景框 HUD、跟随鼠标的图片轨迹（取自 `window.SELECTED`，鼠标静止 2.5 秒或触屏时自动沿李萨如曲线播放）。左下角显示最近一张图所属系列，如「雾中城 — Venezia, 2026」。
+1. **Hero**：名字 `LSC` 是页眉；取景框 HUD、跟随鼠标的图片轨迹（从全部照片按系列轮流随机抽取，老系列和新系列机会一样，鼠标静止 2.5 秒或触屏时自动沿李萨如曲线播放）。左下角显示最近一张图所属系列，如「雾中城 — Venezia, 2026」。
 2. **陈述**：`index.html` 的 `.manifesto-text`，滚动逐字点亮，末尾 `— LovelySummer Channel`。
 3. **精选** `#selected`：`window.SELECTED` 的照片，按顺序做非对称杂志式排版（桌面 12 列，大小交替；竖图自动变窄）。点击打开只含精选的灯箱。
 4. **系列** `#series`：固定的横向轨道，每个系列一个 `data-chapter-panel` 面板。点击面板或「进入系列 →」打开系列视图。

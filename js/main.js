@@ -16,7 +16,16 @@
   // Selected (curated, ordered) drives the hero trail, preloader and the Selected section.
   const selected = (window.SELECTED || []).map(id => photoById.get(id)).filter(Boolean);
   if (!selected.length) selected.push(...photos.slice(0, 18));
-  const heroPhotos = selected;
+  // Hero trail / preloader flashes draw from ALL photos, one series at a time in shuffled order,
+  // so old series get the same airtime as recent ones. [0] stays the first Selected (hero background).
+  const shuffle = list => { for (let i = list.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [list[i], list[j]] = [list[j], list[i]]; } return list; };
+  const heroPhotos = (() => {
+    const groups = new Map();
+    photos.forEach(p => p !== selected[0] && (groups.get(p.ch) || groups.set(p.ch, []).get(p.ch)).push(p));
+    const queues = shuffle([...groups.values()].map(shuffle)), out = [selected[0]];
+    while (queues.some(q => q.length)) queues.forEach(q => q.length && out.push(q.pop()));
+    return out;
+  })();
 
   gsap.registerPlugin(ScrollTrigger, Flip, SplitText);
   const lenis = motion ? new Lenis({ duration: .95, wheelMultiplier: .93 }) : null;

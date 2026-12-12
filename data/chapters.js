@@ -44,9 +44,10 @@ window.CHAPTERS = [
     statement: '不需要远行的那些日子：雨夜的路口、海边的孩子、反光镜里的夕阳、雪地里的铁轨。最普通的地方，也有光。' },
 ];
 
-// 精选：跨系列挑出的代表作，按这个顺序展示；首屏轮播用前 6 张。改顺序或换图只改这里（id 见 data/photos.js）。
+// 精选：跨系列挑出的代表作，按这个顺序展示；首屏背景用第 1 张；首屏轨迹从全部照片里按系列轮流随机抽，不受这里影响。改顺序或换图只改这里（id 见 data/photos.js）。
 window.SELECTED = [
-  'venezia-dsc-7118', 'istanbul-dsc-2661', 'japan-dsc-2248', 'sichuan-dsc-5705', 'france-dsc-3583', 'road-dsc-9388',
-  'dolomiti-dsc-7269-pano', 'chiangmai-img-6891', 'yukiguni-dsc-1050-2', 'shikoku-dsc-5926', 'france-dsc-3614', 'chongqing-dsc-4899',
-  'sichuan-dsc-5784', 'japan-dsc-0835-3', 'venezia-dsc-6978', 'france-dsc-3699', 'madrid-dsc-6844', 'shikoku-dsc-6676',
+  'venezia-dsc-7118', 'japan-8d05c059', 'istanbul-dsc-2661', 'japan-dsc-2248', 'sichuan-dsc-5705', 'japan-dsc-2107',
+  'france-dsc-3583', 'road-dsc-9388', 'japan-img-4821', 'dolomiti-dsc-7269-pano', 'chiangmai-img-6891', 'japan-dsc-6626',
+  'yukiguni-dsc-1050-2', 'shikoku-dsc-5926', 'japan-f9b2d231', 'france-dsc-3614', 'chongqing-dsc-4899', 'sichuan-dsc-5784',
+  'japan-dsc-0835-3', 'madrid-dsc-6844',
 ];
