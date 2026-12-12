@@ -16,6 +16,14 @@
 cd site && python3 -m http.server 8000   # 打开 http://localhost:8000
 ```
 
+## 验收
+
+改完照片清单或代码后：
+
+```sh
+python3 tools/build.py && python3 tools/check.py   # 出图 + 检查（数据、去 EXIF、无外链、无孤儿图、headless Chrome 双尺寸零报错）
+```
+
 ## 页面结构
 
 单页，加一个系列浮层路由：
