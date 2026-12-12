@@ -30,6 +30,9 @@ window.CHAPTERS = [
   { id: 'istanbul',  title: '海峡',       titleEn: 'The Strait',          zh: '伊斯坦布尔', en: 'İstanbul',     date: '2026', coord: '41.0082°N  28.9784°E',  tone: '#12304d',
     note: '海鸥掠过博斯普鲁斯。',
     statement: '欧洲和亚洲之间只隔一道海峡。海鸥、渡轮、在街角玩耍的孩子——这座城的光又硬又亮。' },
+  { id: 'yukiguni',  title: '雪国',       titleEn: 'Snow Country',        zh: '日本',       en: 'Nippon',       date: '2026', coord: '— — —',                 tone: '#1e2833',
+    note: '雪、铁轨，和冬天的海。',
+    statement: '二月的雪国和冬天的海边：铁轨埋在雪里，海鸥站在浅滩上，路口的反光镜里装着一整个日落。冬天把一切都变得很安静。' },
   { id: 'chiangmai', title: '橙色',       titleEn: 'Saffron',             zh: '清迈',       en: 'Chiang Mai',   date: '2026', coord: '18.7883°N  98.9853°E',  tone: '#3d2410',
     note: '橙色的袈裟，古老的佛塔。',
     statement: '清晨的僧人、古老的佛塔、象的眼睛。在清迈，橙色是一种光。' },
@@ -44,6 +47,6 @@ window.CHAPTERS = [
 // 精选：跨系列挑出的代表作，按这个顺序展示；首屏轮播用前 6 张。改顺序或换图只改这里（id 见 data/photos.js）。
 window.SELECTED = [
   'venezia-dsc-7118', 'istanbul-dsc-2661', 'japan-dsc-2248', 'sichuan-dsc-5705', 'france-dsc-3583', 'road-dsc-9388',
-  'dolomiti-dsc-7269-pano', 'chiangmai-img-6891', 'japan-dsc-1050-2', 'shikoku-dsc-5926', 'france-dsc-3614', 'chongqing-dsc-4899',
+  'dolomiti-dsc-7269-pano', 'chiangmai-img-6891', 'yukiguni-dsc-1050-2', 'shikoku-dsc-5926', 'france-dsc-3614', 'chongqing-dsc-4899',
   'sichuan-dsc-5784', 'japan-dsc-0835-3', 'venezia-dsc-6978', 'france-dsc-3699', 'madrid-dsc-6844', 'shikoku-dsc-6676',
 ];
